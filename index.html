@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qfin - Financial Services</title>
+  <link rel="stylesheet" href="maincss/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="preloader" class="preloader">
+    <div class="q-spinner"></div>
+    <div class="loading-text">Qfin</div>
+</div>
+  <!-- Top Q Extension -->
+  <div class="q-extension"></div>
+  <header>
+  <div class="container">
+    <div class="logo">Q<span>fin</span></div>
+    <nav id="main-nav">
+      <a href="#" class="active">Home</a>
+      <a href="about.html" >About Us</a>
+      <a href="loans.html">Our Loans</a>
+      <a href="how.html">How It Works</a>
+      <a href="faq.html">FAQs</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="#" class="login-btn">Login</a>
+    </nav>
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+</header>
+  <section class="hero">
+    <!-- Main Q circle with tail -->
+    <div class="q-shape"></div>
+    <div class="hero-left">
+      <img src="img/3333.png" alt="Person using phone" class="hero-img">
+    </div>
+    <div class="hero-middle">
+      <h1>Do More!<br>Anytime,Anywhere.</h1>
+    </div>
+    <div class="hero-right loan-box">
+      <h3>How much do you need?</h3>
+      <div class="amount-input">
+        <input type="range" id="loanSlider" min="1000" max="20000" step="500" value="10000">
+        <input type="text" id="loanAmount" value="K10,000.00" readonly>
+      </div>
+      <ul class="details">
+        <li><span>Next Pay Day</span><span><input type="date" id="payDate"></span></li>
+        <li><span>Borrowing</span><span id="borrowing">K10,000.00</span></li>
+        <li><span>Tenor</span><span id="tenor">21 Days</span></li>
+        <li><span>Interest</span><span id="interest">K1,150.00</span></li>
+        <li><span>Repayment Amount</span><span id="repayment">K11,150.00</span></li>
+        <li><span>Processing Fee</span><span id="processingFee">K300.00</span></li>
+        <li><span>Amount You Receive</span><span id="amountReceived">K9,700.00</span></li>
+      </ul>
+      <button class="eligibility-btn">Check Eligibility</button>
+    </div>
+  </section>
+  <footer>
+    <div class="footer-content">
+      <div class="footer-left">
+        <div class="address-container">
+          <i class="fas fa-map-marker-alt"></i>
+          <div class="address-text">
+            <div>3A Joseph Mwilwa Road,</div>
+            <div>Rhodes Park,</div>
+            <div>Lusaka, Zambia</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-center">
+        <div class="enquiries-container">
+          <i class="fas fa-headset"></i>
+          <div class="enquiries-text">
+            <div><strong>Enquiries/Support</strong></div>
+            <div>info@qfinco.zm</div>
+            <div>+260 975 487 574</div>
+            <div>www.qfinco.zm</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-right">
+        <div class="social-container">
+          <div class="social-heading">Our Socials</div>
+          <div class="social-icons">
+            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  
+  <script>
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const nav = document.getElementById('main-nav');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    nav.classList.toggle('active');
+  });
+  
+  document.querySelectorAll('nav a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      nav.classList.remove('active');
+    });
+  });
+
+  // ==================== LOAN CALCULATOR ====================
+  
+  // EDITABLE PARAMETERS - Change these based on your business rules
+  const INTEREST_RATE_PER_DAY = 0.55; // 0.55% per day (adjust this)
+  const PROCESSING_FEE_PERCENT = 3; // 3% processing fee (adjust this)
+  const MIN_TENOR_DAYS = 7; // Minimum loan period
+  const MAX_TENOR_DAYS = 30; // Maximum loan period
+  
+  // Get elements
+  const loanSlider = document.getElementById('loanSlider');
+  const loanAmount = document.getElementById('loanAmount');
+  const payDate = document.getElementById('payDate');
+  const borrowingEl = document.getElementById('borrowing');
+  const tenorEl = document.getElementById('tenor');
+  const interestEl = document.getElementById('interest');
+  const repaymentEl = document.getElementById('repayment');
+  const processingFeeEl = document.getElementById('processingFee');
+  const amountReceivedEl = document.getElementById('amountReceived');
+  
+  // Set default date (21 days from today)
+  const today = new Date();
+  const defaultDate = new Date(today);
+  defaultDate.setDate(defaultDate.getDate() + 21);
+  payDate.value = defaultDate.toISOString().split('T')[0];
+  
+  // Set min date (today + MIN_TENOR_DAYS)
+  const minDate = new Date(today);
+  minDate.setDate(minDate.getDate() + MIN_TENOR_DAYS);
+  payDate.min = minDate.toISOString().split('T')[0];
+  
+  // Set max date (today + MAX_TENOR_DAYS)
+  const maxDate = new Date(today);
+  maxDate.setDate(maxDate.getDate() + MAX_TENOR_DAYS);
+  payDate.max = maxDate.toISOString().split('T')[0];
+  
+  // Format currency
+  function formatCurrency(amount) {
+    return 'K' + amount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  
+  // Calculate tenor (days between today and pay date)
+  function calculateTenor() {
+    const selectedDate = new Date(payDate.value);
+    const diffTime = selectedDate - today;
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    return diffDays;
+  }
+  
+  // Calculate all loan values
+  function calculateLoan() {
+    const principal = parseFloat(loanSlider.value);
+    const tenor = calculateTenor();
+    
+    // Calculate interest (EDITABLE: Change formula here)
+    const interestRate = (INTEREST_RATE_PER_DAY * tenor) / 100;
+    const interest = principal * interestRate;
+    
+    // Calculate fees
+    const processingFee = principal * (PROCESSING_FEE_PERCENT / 100);
+    const repayment = principal + interest;
+    const amountReceived = principal - processingFee;
+    
+    // Update display
+    loanAmount.value = formatCurrency(principal);
+    borrowingEl.textContent = formatCurrency(principal);
+    tenorEl.textContent = `${tenor} Days`;
+    interestEl.textContent = formatCurrency(interest);
+    repaymentEl.textContent = formatCurrency(repayment);
+    processingFeeEl.textContent = formatCurrency(processingFee);
+    amountReceivedEl.textContent = formatCurrency(amountReceived);
+  }
+  
+  // Event listeners
+  loanSlider.addEventListener('input', calculateLoan);
+  payDate.addEventListener('change', calculateLoan);
+  
+  // Initial calculation
+  calculateLoan();
+
+  // ==================== PRE-LOADER ====================
+  window.addEventListener('load', function() {
+    const preloader = document.getElementById('preloader');
+    
+    if (preloader) {
+      // Minimum show time (even if page loads faster)
+      setTimeout(() => {
+        preloader.classList.add('fade-out');
+        
+        // Remove from DOM after fade out
+        setTimeout(() => {
+          preloader.remove();
+        }, 500);
+      }, 1200); // Show for at least 1.2 seconds
+    }
+  });
+</script>
+  <!-- Pre-loader -->
+</body>
+</html>

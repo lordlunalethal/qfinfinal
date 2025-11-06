@@ -1,0 +1,454 @@
+/* ===== LOANS PAGE STYLES ===== */
+
+.logo a {
+  color: inherit;
+  text-decoration: none;
+  display: inline-block;
+}
+/* Page Layout */
+.loans-page {
+  padding: 100px 5% 60px;
+  position: relative;
+  z-index: 3;
+  min-height: 100vh;
+}
+
+.loans-hero {
+  text-align: center;
+  margin-bottom: 60px;
+  padding: 0 20px;
+}
+
+.loans-hero h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #fff;
+}
+
+.hero-subtitle {
+  font-size: 1.3rem;
+  opacity: 0.9;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+.loans-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Product Hero Section */
+.product-hero {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  margin-bottom: 60px;
+  backdrop-filter: blur(10px);
+  position: relative;
+}
+
+.product-badge {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff;
+  color: #4fa5db;
+  padding: 8px 20px;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.product-hero h2 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.product-tagline {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  margin-bottom: 30px;
+}
+
+.product-features {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1rem;
+}
+
+.feature i {
+  color: #fff;
+  font-size: 1.5rem;
+}
+
+/* Loan Amounts Section */
+.loan-amounts-section {
+  margin-bottom: 80px;
+}
+
+.loan-amounts-section h3 {
+  font-size: 2.2rem;
+  text-align: center;
+  margin-bottom: 40px;
+  color: #fff;
+}
+
+.amount-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.amount-card {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 40px 30px;
+  border-radius: 15px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s ease;
+}
+
+.amount-card:hover {
+  transform: translateY(-5px);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.card-header i {
+  font-size: 2rem;
+  color: #fff;
+}
+
+.card-header h4 {
+  font-size: 1.5rem;
+  margin: 0;
+  color: #fff;
+}
+
+.amount-range {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.amount-card p {
+  font-size: 1.1rem;
+  margin-bottom: 25px;
+  opacity: 0.9;
+}
+
+.benefits {
+  list-style: none;
+  text-align: left;
+}
+
+.benefits li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 1rem;
+}
+
+.benefits i {
+  color: #4fa5db;
+}
+
+/* Requirements Section */
+.requirements-section {
+  margin-bottom: 80px;
+}
+
+.requirements-section h3 {
+  font-size: 2.2rem;
+  text-align: center;
+  margin-bottom: 40px;
+  color: #fff;
+}
+
+.requirements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.requirement-card {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 30px 25px;
+  border-radius: 15px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+}
+
+.req-icon {
+  width: 80px;
+  height: 80px;
+  background: #fff;
+  color: #4fa5db;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+}
+
+.req-icon i {
+  font-size: 2rem;
+}
+
+.requirement-card h4 {
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+  color: #fff;
+}
+
+.requirement-card p {
+  font-size: 1rem;
+  line-height: 1.5;
+  opacity: 0.9;
+  margin: 0;
+}
+
+/* Features Section */
+.features-section {
+  margin-bottom: 80px;
+}
+
+.features-section h3 {
+  font-size: 2.2rem;
+  text-align: center;
+  margin-bottom: 40px;
+  color: #fff;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.feature-card {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 30px 25px;
+  border-radius: 15px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+}
+
+.feature-card i {
+  font-size: 2.5rem;
+  color: #fff;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.feature-card h4 {
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+  color: #fff;
+}
+
+.feature-card p {
+  font-size: 1rem;
+  line-height: 1.5;
+  opacity: 0.9;
+  margin: 0;
+}
+
+/* CTA Section */
+.cta-section {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 50px;
+  border-radius: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+  backdrop-filter: blur(10px);
+}
+
+.cta-content h3 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+  color: #fff;
+}
+
+.cta-content p {
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+  opacity: 0.9;
+  line-height: 1.6;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.cta-btn {
+  padding: 15px 30px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.cta-btn.primary {
+  background: #fff;
+  color: #4fa5db;
+}
+
+.cta-btn.primary:hover {
+  background: #e9f5fc;
+  transform: translateY(-2px);
+}
+
+.cta-btn.secondary {
+  background: transparent;
+  color: #fff;
+  border: 2px solid #fff;
+}
+
+.cta-btn.secondary:hover {
+  background: #fff;
+  color: #4fa5db;
+  transform: translateY(-2px);
+}
+
+.cta-image {
+  text-align: center;
+}
+
+.cta-image img {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 15px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+@media (max-width: 900px) {
+  .amount-cards {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .cta-section {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    text-align: center;
+  }
+  
+  .product-features {
+    gap: 20px;
+  }
+  
+  .feature {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .loans-page {
+    padding: 80px 5% 40px;
+  }
+  
+  .loans-hero h1 {
+    font-size: 2.5rem;
+  }
+  
+  .product-hero {
+    padding: 30px 20px;
+  }
+  
+  .product-hero h2 {
+    font-size: 2rem;
+  }
+  
+  .amount-range {
+    font-size: 2rem;
+  }
+  
+  .cta-section {
+    padding: 30px 20px;
+  }
+  
+  .cta-buttons {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .loans-hero h1 {
+    font-size: 2rem;
+  }
+  
+  .hero-subtitle {
+    font-size: 1.1rem;
+  }
+  
+  .product-hero h2 {
+    font-size: 1.8rem;
+  }
+  
+  .loan-amounts-section h3,
+  .requirements-section h3,
+  .features-section h3 {
+    font-size: 1.8rem;
+  }
+  
+  .amount-card,
+  .requirement-card,
+  .feature-card {
+    padding: 25px 20px;
+  }
+  
+  .cta-btn {
+    padding: 12px 25px;
+    width: 100%;
+    text-align: center;
+  }
+}
+/* Active Navigation Link */
+nav a.active {
+  font-weight: 600;
+  position: relative;
+}
+nav a.active::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #fff;
+}
